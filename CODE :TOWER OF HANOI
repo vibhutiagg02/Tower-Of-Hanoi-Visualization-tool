@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+void towerOfHanoi(int n, char src, char aux, char dest) {
+    if (n == 1) {
+        printf("Move disk 1 from %c → %c\n", src, dest);
+        return;
+    }
+
+    // Move (n-1) disks from source to auxiliary
+    towerOfHanoi(n - 1, src, dest, aux);
+
+    // Move remaining disk from source to destination
+    printf("Move disk %d from %c → %c\n", n, src, dest);
+
+    // Move (n-1) disks from auxiliary to destination
+    towerOfHanoi(n - 1, aux, src, dest);
+}
+
+int main() {
+    int n;
+
+    printf("Enter number of disks: ");
+    scanf("%d", &n);
+
+    printf("\nTower of Hanoi Solution:\n");
+    towerOfHanoi(n, 'A', 'B', 'C');
+
+    return 0;
+}
